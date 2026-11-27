@@ -23,10 +23,9 @@ Website pantauan otomatis **KRL** dan **KA Jarak Jauh** yang **datang** dan **be
 | `script.js` | Logika jam, status, pencarian |
 | `data-krl.js` | Data jadwal KRL |
 | `data-kajj.js` | Data jadwal KA Jarak Jauh |
-| `logo-kai.png` | Logo KAI (header + ikon tab browser) — upload sendiri |
+| `logo-kai.png` | Logo KAI di header |
+| `favicon-kai.png` | Logo KAI untuk ikon tab browser |
 
 ## Deploy
 Cukup hubungkan repo ini ke Netlify / GitHub Pages — tidak perlu build command, publish directory = root.
 
-## Logo KAI
-Upload file logo resmi KAI dengan nama **`logo-kai.png`** ke root repo ini. Logo otomatis tampil di header dan sebagai ikon tab browser. Selama file belum ada, header menampilkan kotak "KA" sebagai pengganti.

@@ -13,11 +13,6 @@
     BOO: "Bogor", DP: "Depok", NMO: "Nambo", MRI: "Manggarai", TPK: "Tanjung Priok",
     BKS: "Bekasi", CKR: "Cikarang", "CKR/BKS": "Cikarang/Bekasi", STABLING: "Stabling"
   };
-  const NAMA_KAJJ = {
-    GMR: "Gambir", ML: "Malang", SMT: "Semarang Tawang", CP: "Cilacap", YK: "Yogyakarta",
-    JR: "Jember", SLO: "Solo Balapan", SBI: "Surabaya Pasarturi", LPN: "Lempuyangan",
-    BD: "Bandung", GRT: "Garut"
-  };
 
   const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
   const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
@@ -39,7 +34,6 @@
   const kaHtml = (ka) => /F$/i.test(ka)
     ? `${esc(ka.replace(/F$/i, ""))}<span class="badge-f">F</span>` : esc(ka);
   const krlGroup = (rel) => (rel === "BKS" || rel === "CKR" ? "CKR/BKS" : rel);
-  const kajjRelasi = (rel) => rel.split("-").map((k) => NAMA_KAJJ[k] || k).join(" – ");
 
   // ---------- konfigurasi tiap bagian ----------
   const MODES = {
@@ -65,21 +59,16 @@
       label: "KA Jarak Jauh",
       dayStart: 0,
       data: JADWAL_KAJJ,
-      infoHead: "NAMA KA / RELASI",
+      infoHead: "NAMA KA",
       chips: false,
       search: (r, q) => {
         const qq = q.replace(/^R/, "");
         return r.ka.toUpperCase().replace(/^R/, "").startsWith(qq) ||
-          r.nama.toUpperCase().includes(q) || r.relasi.toUpperCase().includes(q);
+          r.nama.toUpperCase().includes(q);
       },
-      cell: (r, tab) => {
-        const pair = tab === "datang" ? `lanjut ${r.lanjut}` : `dari ${r.dari}`;
-        return `<span class="nama-ka">${esc(r.nama)}</span>` +
-          `<span class="sub"><span class="rel">${esc(r.relasi)}</span>${esc(kajjRelasi(r.relasi))}</span>` +
-          `<span class="stam">${esc(r.stamformasi)} · ${esc(pair)}</span>`;
-      },
+      cell: (r) => `<span class="nama-ka">${esc(r.nama)}</span>`,
       jamSub: (r) => `<small>GMR ${esc(r.gmr)}</small>`,
-      nextInfo: (r) => `${r.nama} · ${r.relasi}`
+      nextInfo: (r) => r.nama
     }
   };
 
