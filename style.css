@@ -270,3 +270,44 @@ td.nama { line-height: 1.35; }
 td.jam small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
 .tomorrow { font-size: 10px; color: var(--muted); display: block; font-weight: 400; }
 @media (max-width: 600px) { .stam { display: none; } }
+
+/* ---------- Logo & mode KRL / KA Jarak Jauh ---------- */
+.logo-img {
+  height: 46px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 10px;
+  padding: 5px 8px;
+}
+
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+.mode {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--navy-2);
+  border: 2px solid var(--line);
+  color: var(--muted);
+  text-decoration: none;
+  transition: .15s;
+}
+.mode:hover { color: var(--text); }
+.mode-title { font-size: 18px; font-weight: 800; letter-spacing: .5px; }
+.mode-sub { font-size: 12px; }
+.mode.active { border-color: var(--yellow); color: var(--text); background: var(--navy-3); }
+.mode.active .mode-sub { color: var(--yellow); }
+
+.tab { padding: 10px; font-size: 14px; }
+
+@media (max-width: 600px) {
+  .logo-img { height: 38px; padding: 4px 6px; }
+  .mode { padding: 10px 12px; }
+  .mode-title { font-size: 15px; }
+}
+[hidden] { display: none !important; }
+.sub-inline { font-size: 13px; color: var(--muted); }

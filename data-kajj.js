@@ -1,6 +1,6 @@
 // Jadwal KA Stasiun Jakarta Kota (JAKK) - GAPEKA 2026
 // datang = KA nomor ganjil, berangkat = KA nomor genap. Jam = jam di JAKK.
-const JADWAL = {
+const JADWAL_KAJJ = {
  "datang": [
   {
    "ka": "R53",

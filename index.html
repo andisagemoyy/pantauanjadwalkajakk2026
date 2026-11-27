@@ -4,14 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07182c">
-  <meta name="description" content="Pantauan otomatis KRL datang dan berangkat di Stasiun Jakarta Kota berdasarkan jam perangkat. GAPEKA 2026.">
+  <meta name="description" content="Pantauan otomatis KRL dan kereta jarak jauh yang datang dan berangkat di Stasiun Jakarta Kota berdasarkan jam perangkat. GAPEKA 2026.">
   <title>Pantauan Jadwal KA JAKK</title>
+  <!-- Logo KAI untuk tab browser: letakkan file logo-kai.png di folder yang sama -->
+  <link rel="icon" type="image/png" href="logo-kai.png">
+  <link rel="apple-touch-icon" href="logo-kai.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="logo" aria-hidden="true">KA</div>
+      <img class="logo-img" src="logo-kai.png" alt="Logo KAI" id="logoImg">
+      <div class="logo" id="logoFallback" aria-hidden="true" hidden>KA</div>
       <div>
         <div class="brand-sub">Stasiun</div>
         <div class="brand-name">JAKARTA KOTA</div>
@@ -27,9 +31,20 @@
   <main class="wrap">
     <h1>Pantauan Jadwal KA</h1>
 
+    <nav class="modes" aria-label="Jenis kereta">
+      <a href="#krl-datang" class="mode" data-mode="krl">
+        <span class="mode-title">KRL</span>
+        <span class="mode-sub">Commuter Line</span>
+      </a>
+      <a href="#kajj-datang" class="mode" data-mode="kajj">
+        <span class="mode-title">KA JARAK JAUH</span>
+        <span class="mode-sub">Antarkota</span>
+      </a>
+    </nav>
+
     <nav class="tabs" role="tablist">
-      <a href="#datang" class="tab" data-tab="datang" role="tab">KA DATANG</a>
-      <a href="#berangkat" class="tab" data-tab="berangkat" role="tab">KA BERANGKAT</a>
+      <a href="#krl-datang" class="tab" data-tab="datang" role="tab">KA DATANG</a>
+      <a href="#krl-berangkat" class="tab" data-tab="berangkat" role="tab">KA BERANGKAT</a>
     </nav>
 
     <section class="panel">
@@ -51,12 +66,14 @@
         <button type="button" class="btn btn-ghost" id="refreshBtn">Refresh</button>
       </form>
 
+      <div class="chips" id="chips"></div>
+
       <div class="table-wrap" id="tableWrap">
         <table>
           <thead>
             <tr>
               <th>NOMOR KA</th>
-              <th>NAMA KA / RELASI</th>
+              <th id="thInfo">RELASI</th>
               <th id="thJam">JAM DATANG</th>
               <th class="col-status">STATUS</th>
             </tr>
@@ -75,7 +92,8 @@
 
   <noscript><div class="noscript">Aktifkan JavaScript agar jadwal dapat mengikuti jam perangkat.</div></noscript>
 
-  <script src="data.js"></script>
+  <script src="data-krl.js"></script>
+  <script src="data-kajj.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
