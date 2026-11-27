@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07182c">
+  <meta name="description" content="Pantauan otomatis KRL datang dan berangkat di Stasiun Jakarta Kota berdasarkan jam perangkat. GAPEKA 2026.">
+  <title>Pantauan Jadwal KA JAKK</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">KA</div>
+      <div>
+        <div class="brand-sub">Stasiun</div>
+        <div class="brand-name">JAKARTA KOTA</div>
+      </div>
+    </div>
+    <div class="clock-box">
+      <div class="clock-label">JAM PERANGKAT</div>
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="date" id="date">Memuat tanggal…</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Pantauan Jadwal KA</h1>
+
+    <nav class="tabs" role="tablist">
+      <a href="#datang" class="tab" data-tab="datang" role="tab">KA DATANG</a>
+      <a href="#berangkat" class="tab" data-tab="berangkat" role="tab">KA BERANGKAT</a>
+    </nav>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="panelTitle">Kereta Datang</h2>
+          <span class="status-pill" id="statusPill">DATANG</span>
+        </div>
+        <div class="next-card" id="nextCard">
+          <div class="next-label">PANTAUAN TERDEKAT</div>
+          <div class="next-main"><span id="nextKa">—</span> <span class="next-time" id="nextTime"></span></div>
+          <div class="next-count" id="nextCount"></div>
+        </div>
+      </div>
+
+      <form class="search" id="searchForm" autocomplete="off">
+        <input type="search" id="searchInput" placeholder="Cari nomor KA datang">
+        <button type="submit" class="btn">Cari</button>
+        <button type="button" class="btn btn-ghost" id="refreshBtn">Refresh</button>
+      </form>
+
+      <div class="table-wrap" id="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>NOMOR KA</th>
+              <th>NAMA KA / RELASI</th>
+              <th id="thJam">JAM DATANG</th>
+              <th class="col-status">STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>Nomor KA tidak ditemukan.</div>
+      </div>
+    </section>
+
+    <p class="note">
+      GAPEKA 2026 · KA datang bernomor ganjil, KA berangkat bernomor genap. Jam yang ditampilkan adalah jam di Stasiun Jakarta Kota.
+      <br>Geser tabel untuk melihat jadwal lain, tekan <b>Refresh</b> untuk kembali ke jam sekarang. F = KA fakultatif.
+    </p>
+  </main>
+
+  <noscript><div class="noscript">Aktifkan JavaScript agar jadwal dapat mengikuti jam perangkat.</div></noscript>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
