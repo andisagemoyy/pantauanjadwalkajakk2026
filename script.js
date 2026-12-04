@@ -11,7 +11,7 @@
   // ---------- nama stasiun ----------
   const NAMA_KRL = {
     BOO: "Bogor", DP: "Depok", NMO: "Nambo", MRI: "Manggarai", TPK: "Tanjung Priok",
-    BKS: "Bekasi", CKR: "Cikarang", "CKR/BKS": "Cikarang/Bekasi", STABLING: "Stabling"
+    BKS: "Bekasi", CKR: "Cikarang", "CKR/BKS": "Cikarang/Bekasi"
   };
 
   const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -120,7 +120,7 @@
     const box = $("chips");
     if (!M().chips) { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false;
-    const ORDER = ["BOO", "DP", "NMO", "MRI", "TPK", "CKR/BKS", "STABLING"];
+    const ORDER = ["BOO", "DP", "NMO", "MRI", "TPK", "CKR/BKS"];
     const present = new Set(M().rows[tab].map(M().group));
     const groups = ["Semua", ...ORDER.filter((g) => present.has(g)),
       ...[...present].filter((g) => !ORDER.includes(g))];

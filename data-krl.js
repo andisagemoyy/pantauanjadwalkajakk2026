@@ -1070,22 +1070,10 @@ const JADWAL_KRL = {
    "relasi": "BOO"
   },
   {
-   "ka": "2263",
-   "jam": "20:46",
-   "lanjut": "2264",
-   "relasi": "STABLING"
-  },
-  {
    "ka": "1415",
    "jam": "22:36",
    "lanjut": "1416",
    "relasi": "BOO"
-  },
-  {
-   "ka": "2265",
-   "jam": "21:16",
-   "lanjut": "2266",
-   "relasi": "STABLING"
   },
   {
    "ka": "1421",
@@ -2224,22 +2212,10 @@ const JADWAL_KRL = {
    "dari": "1411"
   },
   {
-   "ka": "2264",
-   "jam": "15:36",
-   "tujuan": "STABLING",
-   "dari": "2263"
-  },
-  {
    "ka": "1416",
    "jam": "22:43",
    "tujuan": "BOO",
    "dari": "1415"
-  },
-  {
-   "ka": "2266",
-   "jam": "15:54",
-   "tujuan": "STABLING",
-   "dari": "2265"
   },
   {
    "ka": "1422",
